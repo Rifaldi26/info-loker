@@ -1,0 +1,27 @@
+:root { --brand: #d9480f; --brand-2: #f59f00; }
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.text-brand { color: var(--brand) !important; }
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover { background: #b53a0a; border-color: #b53a0a; color: #fff; }
+.hero {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff; border-radius: 1.25rem; position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; width: 320px; height: 320px; right: -80px; top: -100px;
+  background: rgba(255, 255, 255, .12); border-radius: 50%;
+}
+.hero > * { position: relative; z-index: 1; }
+.hover-lift { transition: transform .2s ease, box-shadow .2s ease; }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .12) !important; }
+.avatar {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  font-weight: 700; font-size: 1.2rem; background: rgba(217, 72, 15, .14); color: var(--brand); flex-shrink: 0;
+}
+.stat-icon {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem;
+}
+.pre-line { white-space: pre-line; }
+.filter-pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.fade-in { animation: fadeIn .4s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
