@@ -1,66 +1,185 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Magnolia Request Board
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem Lowongan Kerja berbasis web: perusahaan memasang lowongan, pelamar mengirim lamaran beserta CV (PDF), dan perusahaan menyeleksi pelamar lewat status lamaran. Tema tampilan terinspirasi dunia guild pada anime Fairy Tail (Magnolia sebagai kota, Request Board sebagai papan misi).
 
-## About Laravel
+Projek Akhir Pemrograman Web 2, Judul no. 21: Sistem Lowongan Kerja
+Program Studi S1 Teknik Informatika, Universitas Pamulang
+Dosen pengampu: Jaka Sutresna, S.Kom., M.Kom.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Identitas Pengembang
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Nama        : Muhamad Rifaldi
+NIM         : 231011402027
+Kelas       : 07TPLP022
+Repositori  : https://github.com/Rifaldi26/info-loker.git
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+- PHP 8.2+ dan Laravel 12 (arsitektur MVC)
+- MySQL / MariaDB
+- Blade, Bootstrap 5.3, Bootstrap Icons
+- JavaScript native, SweetAlert2, Chart.js (semua dimuat lewat CDN, jadi perlu koneksi internet saat aplikasi dibuka)
+- Git dan GitHub
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Tidak memakai template admin siap pakai dan tidak memakai paket autentikasi seperti Breeze; autentikasi dibuat sendiri.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Fitur
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Role | Fitur |
+|---|---|
+| Publik (tamu) | Melihat daftar lowongan, pencarian berdasarkan kata kunci, tipe, dan lokasi, serta halaman detail lowongan |
+| Pelamar | Registrasi dan login, melamar lowongan dengan unggah CV (PDF, maks 2 MB) dan surat lamaran, memantau status lamaran, membatalkan lamaran yang masih berstatus Dikirim |
+| Perusahaan | Registrasi, dashboard statistik, tambah/ubah/hapus lowongan, melihat pelamar per lowongan, mengunduh CV, membaca surat lamaran, mengubah status seleksi beserta catatan |
+| Admin | Dashboard statistik dengan grafik, verifikasi atau pencabutan verifikasi perusahaan, menghapus lowongan |
 
-## Laravel Sponsors
+Alur status lamaran:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```
+Dikirim -> Diproses -> Wawancara -> Diterima / Ditolak
+```
 
-### Premium Partners
+Aturan bisnis penting:
+- Lowongan hanya tampil ke publik jika statusnya Dibuka, belum lewat deadline, dan perusahaannya sudah diverifikasi admin.
+- Perusahaan yang belum diverifikasi tidak dapat memasang lowongan.
+- Satu pelamar hanya dapat melamar satu kali per lowongan.
+- Lamaran hanya dapat dibatalkan selama status masih Dikirim.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Fitur interaktif (JavaScript): mode gelap/terang, pencarian otomatis saat mengetik, validasi dan pratinjau berkas CV di sisi klien, penghitung karakter, filter status pelamar tanpa memuat ulang halaman, modal ubah status, konfirmasi aksi dengan SweetAlert2, dan grafik donat Chart.js.
 
-## Contributing
+## Keamanan
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Validasi input di sisi server pada semua form
+- Proteksi CSRF pada semua form
+- Password di-hash (cast `hashed`)
+- Session diregenerasi setelah login, dan dibatalkan saat logout
+- Pembatasan percobaan login (throttle 10 kali per menit)
+- Pembatasan akses per role dengan middleware `role`
+- Pengecekan kepemilikan data (perusahaan hanya dapat mengelola lowongan dan pelamar miliknya; mencegah IDOR)
+- CV disimpan di disk privat (`storage/app/private/cvs`), tidak dapat diakses lewat URL langsung, dan hanya dapat diunduh perusahaan pemilik lowongan melalui controller
+- Batasan unik `vacancy_id` + `user_id` pada tabel lamaran
 
-## Code of Conduct
+## Instalasi
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Kebutuhan: PHP 8.2 atau lebih baru, Composer, MySQL atau MariaDB (misalnya lewat XAMPP), dan Git.
 
-## Security Vulnerabilities
+```bash
+# 1. Clone repositori
+git clone https://github.com/[USERNAME]/info-loker.git
+cd info-loker
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 2. Pasang dependensi
+composer install
 
-## License
+# 3. Salin file environment dan buat app key
+cp .env.example .env          # Windows PowerShell: copy .env.example .env
+php artisan key:generate
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 4. Buat database kosong bernama: magnolia_board
+#    (lewat phpMyAdmin atau: CREATE DATABASE magnolia_board;)
+#    lalu cek pengaturan DB_* di file .env:
+#    DB_CONNECTION=mysql
+#    DB_HOST=127.0.0.1
+#    DB_PORT=3306
+#    DB_DATABASE=magnolia_board
+#    DB_USERNAME=root
+#    DB_PASSWORD=
+
+# 5. Jalankan migration dan seeder (data contoh)
+php artisan migrate --seed
+
+# 6. Jalankan aplikasi
+php artisan serve
+```
+
+Buka http://127.0.0.1:8000
+
+Alternatif tanpa seeder: file migration di `database/migrations` dapat dijalankan dengan `php artisan migrate`, tetapi tanpa akun dan data contoh.
+
+## Akun Login Contoh
+
+Password semua akun: `password`
+
+| Role | Nama | Email |
+|---|---|---|
+| Admin | Makarov Dreyar (Master Guild) | makarov@magnolia.test |
+| Perusahaan (terverifikasi) | PT Fairy Tail Guild Nusantara | hr@fairytail.test |
+| Perusahaan (terverifikasi) | CV Blue Pegasus Studio | hr@bluepegasus.test |
+| Perusahaan (belum terverifikasi) | PT Phantom Lord Syndicate | hr@phantomlord.test |
+| Pelamar | Natsu Dragneel | natsu@magnolia.test |
+| Pelamar | Lucy Heartfilia | lucy@magnolia.test |
+
+Skenario uji cepat:
+1. Login sebagai pelamar, cari lowongan, lalu kirim lamaran dengan CV PDF.
+2. Login sebagai `hr@fairytail.test`, buka Kelola Lowongan, klik Pelamar, lalu ubah status lamaran.
+3. Login kembali sebagai pelamar dan lihat status serta catatan di menu Lamaran Saya.
+4. Login sebagai admin, verifikasi `hr@phantomlord.test`, lalu cek bahwa perusahaan tersebut kini dapat memasang lowongan.
+
+## Struktur Database
+
+| Tabel | Keterangan |
+|---|---|
+| `users` | Akun pengguna dengan kolom `role` (admin, company, applicant) dan `phone` |
+| `companies` | Profil perusahaan (relasi satu ke satu dengan user ber-role company), kolom `is_verified` |
+| `vacancies` | Lowongan milik perusahaan: judul, lokasi, tipe, kisaran gaji, deskripsi, persyaratan, deadline, status |
+| `applications` | Lamaran: relasi ke lowongan dan pelamar, path CV, surat lamaran, status, catatan |
+
+Relasi: `users` 1-1 `companies`, `companies` 1-N `vacancies`, `vacancies` 1-N `applications`, `users` 1-N `applications`.
+
+Catatan: tabel lowongan bernama `vacancies`, bukan `jobs`, karena `jobs` sudah dipakai oleh queue bawaan Laravel.
+
+## Peta Halaman (Route)
+
+| URL | Akses | Fungsi |
+|---|---|---|
+| `/` | Semua | Daftar dan pencarian lowongan |
+| `/lowongan/{id}` | Semua | Detail lowongan dan form lamar |
+| `/masuk`, `/daftar` | Tamu | Login dan registrasi |
+| `/lamaran-saya` | Pelamar | Daftar lamaran milik pelamar |
+| `/perusahaan` | Perusahaan | Dashboard perusahaan |
+| `/perusahaan/lowongan` | Perusahaan | Kelola lowongan (CRUD) |
+| `/perusahaan/lowongan/{id}/pelamar` | Perusahaan | Daftar pelamar dan seleksi |
+| `/admin` | Admin | Dashboard admin |
+| `/admin/perusahaan` | Admin | Verifikasi perusahaan |
+| `/admin/lowongan` | Admin | Moderasi lowongan |
+
+Daftar lengkap dapat dilihat dengan `php artisan route:list`.
+
+## Struktur Folder Penting
+
+```
+app/
+  Http/
+    Controllers/
+      Admin/AdminController.php
+      Company/ApplicationController.php
+      Company/VacancyController.php
+      ApplicantController.php
+      AuthController.php
+      PublicVacancyController.php
+    Middleware/RoleMiddleware.php
+  Models/ (User, Company, Vacancy, Application)
+database/
+  migrations/
+  seeders/DatabaseSeeder.php
+public/
+  css/app.css
+  js/app.js
+resources/views/
+  layouts/ admin/ applicant/ auth/ company/ vacancies/
+routes/web.php
+```
+
+## Penggunaan AI dan Referensi
+
+Kerangka kode aplikasi dan panduan pengerjaan bertahap dibuat dengan bantuan Claude (Anthropic), kemudian dipelajari, diuji, dan disesuaikan oleh pengembang.
+
+Referensi:
+- Dokumentasi Laravel 12: https://laravel.com/docs/12.x
+- Dokumentasi Bootstrap 5.3: https://getbootstrap.com/docs/5.3
+- Bootstrap Icons: https://icons.getbootstrap.com
+- SweetAlert2: https://sweetalert2.github.io
+- Chart.js: https://www.chartjs.org/docs
+
+## Lisensi
+
+Dibuat untuk keperluan tugas perkuliahan.
